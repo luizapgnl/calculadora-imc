@@ -3,70 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Calculadora de IMC</title>
-
-    <style>
-        body {
-            background-color: #ffffff;
-            color: #ff00b3;
-            font-family: Arial, sans-serif;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-        }
-
-        .card {
-            background-color: #fffbfb;
-            width: 340px;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 0 20px rgb(145, 144, 144);
-            text-align: center;
-        }
-
-        h1 {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            text-align: left;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ffffff;
-            background-color: #e2e2e2fd;
-            color: #fff;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 15px;
-            padding: 10px;
-            background-color: #ff00b3;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #444;
-        }
-
-        #resultado {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -84,37 +21,6 @@
         <div id="resultado"></div>
     </div>
 
-    <script>
-        function calcularIMC() {
-            const peso = parseFloat(document.getElementById("peso").value);
-            const altura = parseFloat(document.getElementById("altura").value);
-            const resultado = document.getElementById("resultado");
-
-            if (!peso || !altura || peso <= 0 || altura <= 0) {
-                resultado.innerText = "Por favor, insira valores válidos.";
-                return;
-            }
-
-            const imc = peso / (altura * altura);
-            let classificacao = "";
-
-            if (imc < 18.5) {
-                classificacao = "Abaixo do peso";
-            } else if (imc < 25) {
-                classificacao = "Peso normal";
-            } else if (imc < 30) {
-                classificacao = "Sobrepeso";
-            } else if (imc < 35) {
-                classificacao = "Obesidade Grau I";
-            } else if (imc < 40) {
-                classificacao = "Obesidade Grau II";
-            } else {
-                classificacao = "Obesidade Grau III";
-            }
-
-            resultado.innerText = `Seu IMC é ${imc.toFixed(1)} (${classificacao})`;
-        }
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
